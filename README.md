@@ -32,7 +32,7 @@ luckystack/
 1. Clone the repository:
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/chirpishere/luckystack.git
 cd luckystack
 ```
 
@@ -110,31 +110,6 @@ http://localhost:8000
   - Playing out of turn is rejected.
   - Actions during lock resolution are rejected with a retry-style error.
   - Unknown WebSocket message types are rejected with an error response.
-
-## API Endpoints
-
-- `POST /create-room`
-  - Body: `{ "player_name": "optional" }`
-  - Response: `{ "room_code": "XK92", "player_id": "uuid" }`
-
-- `POST /join-room/{code}`
-  - Body: `{ "player_name": "optional" }`
-  - Response: `{ "player_id": "uuid" }`
-
-- `GET /room/{code}/state`
-  - Response:
-    ```json
-    {
-      "status": "waiting",
-      "player_count": 2,
-      "pile_size": 0,
-      "current_turn": null
-    }
-    ```
-
-- `WS /ws/{room_code}/{player_id}`
-  - Client events: `ready`, `play_card`, `rematch`
-  - Server events: `waiting`, `game_start`, `card_played`, `pile_won`, `eliminated`, `game_over`, `error`, `player_disconnected`, `rematch_starting`
 
 ## Verification Checklist
 
