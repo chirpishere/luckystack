@@ -1,6 +1,7 @@
 # LuckyStack
 
-LuckyStack is a real-time multiplayer card game (Bhikar LuckyStack) built with FastAPI, Redis, and WebSockets.
+LuckyStack is a real-time multiplayer card game built with FastAPI, Redis, and WebSockets.
+This is similar to the card game "भिकार सावकार", native to Maharashtra.
 
 The server is stateless: all game state is persisted in Redis, and all multiplayer events are broadcast through Redis Pub/Sub.
 
@@ -77,6 +78,38 @@ http://localhost:8000
 7. Players with no cards are eliminated.
 8. Last active player wins.
 9. Players can vote rematch after game over.
+
+## How to Play
+
+1. Open the app in your browser at `http://localhost:8000`.
+2. In the lobby:
+  - Leave Room Code empty and click Join / Create to create a new room, or
+  - Enter an existing Room Code to join your friend's room.
+3. Share the room code with other players.
+4. Click Ready once all players have joined.
+5. When the game starts:
+  - Use Play Card only when it is your turn.
+  - Your top card is played automatically to the central pile.
+  - Watch the event log and pile area for updates.
+6. Continue taking turns until only one player remains active.
+7. On Game Over, click Play Again to vote for a rematch.
+
+## Rules
+
+- Players: 2 to 6 players per room.
+- Deck: Standard 52-card deck represented as rank + suit (`A♠`, `10♥`, `K♦`, etc.).
+- Dealing: Cards are dealt round-robin as evenly as possible.
+- Turn order: Circular rotation through players who are not eliminated.
+- Core action: On your turn, you play exactly one top card from your hand.
+- Pile win condition: If the latest two cards on the pile share the same suit, the current player wins the full pile.
+- After winning pile: Winner takes all pile cards (shuffled), adds them to the bottom of their hand, and gets the next turn again.
+- Elimination: A player with zero cards is eliminated.
+- Victory: Game ends when only one non-eliminated player remains.
+- Rematch: Rematch votes are counted only after game over; once all remaining players vote, the room resets to waiting.
+- Invalid actions:
+  - Playing out of turn is rejected.
+  - Actions during lock resolution are rejected with a retry-style error.
+  - Unknown WebSocket message types are rejected with an error response.
 
 ## API Endpoints
 
